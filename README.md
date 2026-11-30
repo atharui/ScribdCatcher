@@ -2,58 +2,108 @@
 
 ## العربية
 
-يحوّل ScribdCatcher الصفحات المعروضة في قارئ مستندات Scribd إلى PDF مرتّب. استخدم نسخة ويندوز لمعالجة عدة روابط على الكمبيوتر، ونسخة أندرويد لحفظ مستند وفتحه أو مشاركته من الجوال.
+يحوّل ScribdCatcher الصفحات التي يعرضها قارئ Scribd إلى ملف PDF مرتّب. على ويندوز يمكنك معاينة مستند ومعالجة قائمة روابط بالتتابع. وعلى أندرويد يمكنك حفظ مستند من الجوال، ثم فتحه أو مشاركته.
 
 | النظام | الإصدار | التنزيل |
 |---|---|---|
-| ويندوز 64 بت | 1.0.27 | [تنزيل ملف ZIP](https://github.com/atharui/ScribdCatcher/raw/refs/heads/main/downloads/ScribdCatcher-Windows-1.0.27.zip) |
-| أندرويد | 1.0.52 | [تنزيل ملف APK](https://github.com/atharui/ScribdCatcher/raw/refs/heads/main/downloads/ScribdCatcher-Android-1.0.52.apk) |
+| ويندوز x64 | 1.0.29 | [تنزيل برنامج ويندوز ZIP][windows] |
+| أندرويد | 1.0.54 | [تنزيل تطبيق أندرويد APK][android] |
 
-### ويندوز
+### ما الجديد؟
 
-**المتطلبات** — ويندوز 64 بت مع Windows PowerShell، وGoogle Chrome، وNode.js 20 أو أحدث، وأداة uv. يجب أن يتعرّف PowerShell على الأمرين `node` و`uv`. عند أول تصدير، يجهّز uv بيئة Python 3.12 ومكتبتي PyMuPDF وPillow. يلزم اتصال بالإنترنت ومساحة للملفات المؤقتة والناتج.
+- **ويندوز** — أزرار مستقلة للإيقاف المؤقت والاستئناف وإلغاء العملية. يحفظ البرنامج الصفحات المكتملة، ويستعيد زر **استئناف** روابط العملية غير المكتملة وإعداداتها بعد إعادة فتح البرنامج. أضفنا أيقونات للمعاينة والإيقاف المؤقت والاستئناف والإلغاء بنفس نمط بقية الأزرار.
+- **أندرويد** — عند تصدير مستند Scribd إلى PDF واحد، تُحفظ كل صفحة مكتملة على الجهاز قبل دمجها. يقلّل ذلك استهلاك الذاكرة مع الكتب الطويلة، ويتيح استكمال الصفحات بعد انقطاع العملية. أثناء التحويل تستطيع التمرير لأعلى من دون أن تعيدك الصور المصغّرة إلى أسفل الشاشة.
+- **واجهة الجوال** — أضفنا أيقونات إلى عشرة أزرار، منها اختيار المجلد والإيقاف المؤقت والاستئناف والإلغاء وفتح الملف ومشاركته.
 
-1. فك ضغط المجلد كاملًا وافتح `ScribdCatcher.exe`.
-2. الصق رابطًا واحدًا أو عدة روابط، كل رابط في سطر. اختر طريقة التصدير والدقة ومجلد الحفظ.
-3. حدّد مستندًا واضغط **معاينة المستند المحدد** لمشاهدة أول ثلاث صفحات منه، أو جميع صفحاته إذا كان أقصر.
-4. اضغط **بدء التصدير** لمعالجة القائمة بالترتيب وحفظ PDF مستقل لكل مستند. تستطيع تصغير النافذة أثناء العمل، والإيقاف المؤقت بين الصفحات ثم الاستئناف. يسجّل البرنامج التقدم والأخطاء في مجلد `Logs` داخل مجلد الحفظ.
+### تثبيت نسخة ويندوز
 
-يحفظ **الالتقاط المرئي** كل صفحة كصورة. تحاول طريقتا **الطباعة** و**SVG** الحفاظ على النص وعناصر الصفحة عندما يسمح تخطيطها بذلك. الدقة الأعلى تزيد حجم الملفات المصوّرة، خصوصًا في الكتب الطويلة.
+تحتاج إلى ويندوز x64، واتصال بالإنترنت، ومساحة للصفحات المؤقتة وملف PDF النهائي. ثبّت الأدوات التالية مرة واحدة.
 
-### أندرويد
+| المتطلب | طريقة التجهيز |
+|---|---|
+| Windows PowerShell | افتح قائمة ابدأ وابحث عن **Windows PowerShell**. يستخدم البرنامج النسخة المرفقة بويندوز. [دليل Microsoft][powershell] |
+| Google Chrome | نزّل مثبّت ويندوز وشغّله وأكمل التثبيت. يستخدم البرنامج Chrome لعرض الصفحات. [تنزيل Chrome][chrome] |
+| Node.js 20 أو أحدث | اختر إصدار **LTS** المدعوم حاليًا، ثم **Windows Installer (.msi)** بمعمارية **x64**. اترك خيار الإضافة إلى PATH مفعّلًا. [تنزيل Node.js][node] |
+| uv | إذا كان WinGet متاحًا، افتح PowerShell ونفّذ `winget install --id=astral-sh.uv -e`. ويمكنك استخدام مثبّت Windows الموجود في [دليل uv الرسمي][uv]. |
 
-**المتطلبات** — الحد الأدنى المعلن في الحزمة Android 5.0 ‏(API 21)، مع WebView مفعّل واتصال بالإنترنت ومساحة للحفظ. لم يُختبر التطبيق ميدانيًا على كل إصدارات أندرويد المدعومة في الحزمة.
+1. بعد التثبيت افتح **نافذة PowerShell جديدة** ونفّذ الأمرين أدناه. المفترض أن يظهر رقم إصدار لكل أداة.
 
-1. نزّل ملف APK وثبّته. إذا طلب أندرويد الإذن بالتثبيت من المتصفح أو مدير الملفات، امنحه للتطبيق الذي فتحت منه الملف.
-2. الصق رابط المستند واختر مجلد الحفظ وطريقة التصدير ثم ابدأ الالتقاط. يمكن أيضًا لصق رابط HTTPS مباشر لملف PDF وحفظ الأصل.
-3. يقرأ التطبيق عدد الصفحات تلقائيًا. عند غياب العدّاد يتابع الصفحات المرقمة التي تظهر في العارض. إذا تأخرت الصفحة التالية أكثر من نحو 11 ثانية، قد يحفظ التطبيق الصفحات التي ظهرت فقط ويعرض عددها.
-4. للمستندات الطويلة، فعّل من **خيارات التصدير** حفظ كل 12 صفحة في PDF مستقل لتقليل استهلاك الذاكرة. يتضمن اسم كل جزء نطاق صفحاته. بعد الحفظ يمكنك فتح الملف أو مشاركته.
+   ```powershell
+   node --version
+   uv --version
+   ```
+
+2. نزّل [برنامج ويندوز][windows]، ثم انقر بزر الفأرة الأيمن على ملف ZIP واختر **استخراج الكل**. اختر مجلدًا تملك صلاحية الكتابة فيه، مثل مجلد داخل التنزيلات.
+3. افتح المجلد المستخرج وشغّل **ScribdCatcher.exe** من بجانب مجلد `Assets`. عند أول تصدير تجهّز أداة uv تلقائيًا بيئة [Python 3.12][python] ومكتبتي [PyMuPDF][pymupdf] و[Pillow][pillow].
+4. الصق رابطًا أو عدة روابط، كل رابط في سطر. اختر مجلد الحفظ وطريقة التصدير والدقة. اضغط **معاينة المستند المحدد** لعرض أول ثلاث صفحات، أو **بدء التصدير** لحفظ PDF مستقل لكل رابط. تُحفظ سجلات التقدّم والأخطاء في مجلد `Logs` داخل مجلد الحفظ.
+
+يحفظ **الالتقاط المرئي** الصفحة كصورة. تحاول طريقتا **الطباعة** و**SVG** الاحتفاظ بالنص وعناصر الصفحة عندما يسمح تخطيطها بذلك. تزيد الدقة الأعلى حجم الصفحات المصوّرة.
+
+### تثبيت نسخة أندرويد
+
+تعلن الحزمة حدًا أدنى **Android 5.0 (API 21)**. يحتاج التطبيق إلى WebView مفعّل واتصال بالإنترنت ومساحة للحفظ. يختلف توفر تحديثات WebView بحسب الجهاز، ولم يُختبر التطبيق على كل إصدار معلن. [Android System WebView على Google Play][webview]
+
+1. افتح [ملف APK][android] من الجوال. عند ظهور طلب إذن التثبيت، افتح **الإعدادات** من الرسالة وفعّل **السماح من هذا المصدر** للمتصفح أو مدير الملفات الذي فتح APK، ثم ارجع واضغط **تثبيت**. [دليل Google لتثبيت التطبيقات][android-help]
+2. إذا عندك **1.0.53**، ثبّت الملف فوقها كتحديث. إذا عندك **1.0.52**، تُثبّت النسخة الجديدة بجانبها بسبب اختلاف توقيع التطبيق. افتح **ScribdCatcher 1.0.54** واختر مجلد الحفظ في أول استخدام.
+3. الصق رابط المستند، اختر طريقة التصدير واضغط **بدء الالتقاط**. يقرأ التطبيق عدد الصفحات تلقائيًا. إذا غاب العدد، يتابع الصفحات المرقمة التي تظهر في العارض وقد يحفظ ملفًا جزئيًا إذا تأخرت الصفحة التالية. يمكنك أيضًا لصق رابط HTTPS مباشر لملف PDF وحفظ الأصل.
+4. للحصول على ملف واحد اترك خيار التقسيم مغلقًا. إذا انقطع هذا التصدير، افتح التطبيق واضغط **استئناف**. وللحفظ على أجزاء، فعّل خيار **حفظ كل 12 صفحة في ملف PDF مستقل**. بعد الانتهاء يمكنك فتح الناتج أو مشاركته.
 
 ## English
 
-ScribdCatcher exports pages displayed in the Scribd document viewer to an ordered PDF. The Windows edition processes a list of links. The Android edition saves a document on your phone and lets you open or share the result.
+ScribdCatcher exports pages displayed in the Scribd reader to an ordered PDF. On Windows you can preview a document and process a list of links. On Android you can save a document, then open or share it from your phone.
 
 | Platform | Version | Download |
 |---|---|---|
-| Windows 64-bit | 1.0.27 | [Download ZIP](https://github.com/atharui/ScribdCatcher/raw/refs/heads/main/downloads/ScribdCatcher-Windows-1.0.27.zip) |
-| Android | 1.0.52 | [Download APK](https://github.com/atharui/ScribdCatcher/raw/refs/heads/main/downloads/ScribdCatcher-Android-1.0.52.apk) |
+| Windows x64 | 1.0.29 | [Download Windows ZIP][windows] |
+| Android | 1.0.54 | [Download Android APK][android] |
 
-### Windows
+### What's new?
 
-**Requirements** — 64-bit Windows with Windows PowerShell, Google Chrome, Node.js 20 or later, and uv. Both `node` and `uv` must be available on PATH. On the first export, uv prepares a Python 3.12 environment with PyMuPDF and Pillow. Allow internet access and enough disk space for temporary pages and the output.
+- **Windows** — Pause, resume and cancel now have separate controls. Completed pages are saved. After reopening the app, **Resume** restores the unfinished job's links and settings. Preview, pause, resume and cancel have icons that match the existing toolbar.
+- **Android** — Single-PDF exports of Scribd documents save each completed page to disk before merging. This reduces memory use on long documents and allows an interrupted export to resume. New thumbnails keep your scroll position while you review earlier progress.
+- **Mobile interface** — Ten buttons gained icons, including folder selection, pause, resume, cancel, open and share.
 
-1. Extract the entire ZIP and open `ScribdCatcher.exe`.
-2. Paste one document link per line. Choose an export method, capture resolution, and destination folder.
-3. Select a document and choose **Preview selected document** to see up to its first three pages.
-4. Start the export to process the list in order and save one PDF per document. You can minimize the window, pause between pages, and resume. Progress and errors are recorded in the `Logs` subfolder of the destination.
+### Install on Windows
 
-**Visible capture** saves pages as images. **Print** and **SVG** attempt to retain text and page elements when the layout permits. Higher capture resolutions can produce much larger files for long books.
+Use x64 Windows with internet access and enough disk space for temporary pages and the final PDF. Set up these tools once.
 
-### Android
+| Requirement | Setup |
+|---|---|
+| Windows PowerShell | Search for **Windows PowerShell** in Start. The app uses the version included with Windows. [Microsoft guide][powershell] |
+| Google Chrome | Download and run the Windows installer. The app uses Chrome to display pages. [Download Chrome][chrome] |
+| Node.js 20 or later | Select a currently supported **LTS** release and the **Windows x64 Installer (.msi)**. Keep the option to add Node.js to PATH enabled. [Download Node.js][node] |
+| uv | With WinGet, run `winget install --id=astral-sh.uv -e` in PowerShell. The [official uv installation guide][uv] also provides a Windows installer. |
 
-**Requirements** — The APK declares Android 5.0 (API 21) as its minimum. It needs an enabled WebView, internet access, and storage for the export. Device testing has not covered every Android version declared by the APK.
+1. Open a **new PowerShell window** and check that both commands print a version.
 
-1. Download and install the APK. If Android asks, allow installation from the browser or file manager that opened the package.
-2. Paste a document link, select a destination folder and export method, then start capture. You can also paste a direct HTTPS PDF link to save the original.
-3. The app detects the page count automatically. When the viewer omits the total, the app follows numbered pages as they appear. If the next page takes longer than about 11 seconds, the saved PDF can be partial. The completion message reports how many pages were saved.
-4. For long documents, enable **Long documents** in export options to save up to 12 pages per PDF and reduce memory use. Each part includes its page range in the filename. Open or share the saved file from the app.
+   ```powershell
+   node --version
+   uv --version
+   ```
+
+2. Download the [Windows ZIP][windows], right-click it and select **Extract All**. Choose a writable folder, such as a subfolder of Downloads.
+3. Open the extracted folder and run **ScribdCatcher.exe** beside the `Assets` folder. On the first export, uv automatically prepares [Python 3.12][python], [PyMuPDF][pymupdf] and [Pillow][pillow].
+4. Paste one document link per line and choose the destination, export method and resolution. Use **Preview selected document** to see up to three pages, or **Start export** to save one PDF per link. Progress and errors are recorded in the `Logs` subfolder of the destination.
+
+**Visible capture** saves pages as images. **Print** and **SVG** try to preserve text and page elements when the layout allows. Higher resolutions increase the size of image-based pages.
+
+### Install on Android
+
+The APK declares **Android 5.0 (API 21)** as its minimum. Enable WebView, connect to the internet and allow space for the export. Available WebView updates depend on the device. Device testing has not covered every declared Android version. [Android System WebView on Google Play][webview]
+
+1. Open the [APK download][android] on your phone. If prompted, open **Settings**, enable **Allow from this source** for the browser or file manager that opened the APK, then go back and tap **Install**. [Google's installation guide][android-help]
+2. Version **1.0.54** installs over **1.0.53**. If you have **1.0.52**, the new app installs alongside it because the signing identity changed. Open **ScribdCatcher 1.0.54** and select a destination folder on first use.
+3. Paste a document link, select the export method and start capture. The app detects the page count. When the viewer omits the total, it follows the numbered pages as they appear and may save a partial file if the next page times out. You can also paste a direct HTTPS PDF link to save the original.
+4. Leave split output off for a single PDF. If that export is interrupted, reopen the app and tap **Resume**. To save separate files, enable **Long documents** to write up to 12 pages per part. Open or share the result after saving.
+
+[windows]: https://github.com/atharui/ScribdCatcher/raw/refs/heads/main/downloads/ScribdCatcher-Windows-1.0.29.zip
+[android]: https://github.com/atharui/ScribdCatcher/raw/refs/heads/main/downloads/ScribdCatcher-Android-1.0.54.apk
+[powershell]: https://learn.microsoft.com/en-us/powershell/scripting/what-is-windows-powershell
+[chrome]: https://www.google.com/chrome/
+[node]: https://nodejs.org/en/download
+[uv]: https://docs.astral.sh/uv/getting-started/installation/
+[python]: https://docs.python.org/3.12/
+[pymupdf]: https://pypi.org/project/PyMuPDF/
+[pillow]: https://pypi.org/project/Pillow/
+[webview]: https://play.google.com/store/apps/details?id=com.google.android.webview
+[android-help]: https://support.google.com/android/answer/9457058
