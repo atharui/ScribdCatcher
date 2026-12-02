@@ -1,0 +1,29 @@
+name: Publish Windows 1.0.33 and Android 1.0.58
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-win-1.0.33-android-1.0.58.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'atharui/ScribdCatcher'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish the reviewed downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: win-1.0.33-android-1.0.58
+        run: |
+          set -euo pipefail
+          printf '%s\n' \
+            '5ff17b814e3f5783c8951c0c24e42e500645cbec454a6e384295c2c3ff485758  downloads/ScribdCatcher-Windows-1.0.33.zip' \
+            '1dd5b9d9dc6b958b7bcea9a2e78d9a1ead777dc6316a80fae4969c9aeae1a63c  downloads/ScribdCatcher-Android-1.0.58.apk' | sha256sum -c -
+          gh release create "$TAG" --draft --target "$GITHUB_SHA" \
+            --title 'ScribdCatcher — Windows 1.0.33 / Android 1.0.58' \
+            --notes-file "releases/$TAG.md" \
+            downloads/ScribdCatcher-Windows-1.0.33.zip downloads/ScribdCatcher-Android-1.0.58.apk
+          gh release edit "$TAG" --draft=false --latest

@@ -6,14 +6,16 @@
 
 | النظام | الإصدار | التنزيل |
 |---|---|---|
-| ويندوز x64 | 1.0.29 | [تنزيل برنامج ويندوز ZIP][windows] |
-| أندرويد | 1.0.54 | [تنزيل تطبيق أندرويد APK][android] |
+| ويندوز x64 | 1.0.33 | [تنزيل برنامج ويندوز ZIP][windows] |
+| أندرويد | 1.0.58 | [تنزيل تطبيق أندرويد APK][android] |
 
 ### ما الجديد؟
 
-- **ويندوز** — أزرار مستقلة للإيقاف المؤقت والاستئناف وإلغاء العملية. يحفظ البرنامج الصفحات المكتملة، ويستعيد زر **استئناف** روابط العملية غير المكتملة وإعداداتها بعد إعادة فتح البرنامج. أضفنا أيقونات للمعاينة والإيقاف المؤقت والاستئناف والإلغاء بنفس نمط بقية الأزرار.
-- **أندرويد** — عند تصدير مستند Scribd إلى PDF واحد، تُحفظ كل صفحة مكتملة على الجهاز قبل دمجها. يقلّل ذلك استهلاك الذاكرة مع الكتب الطويلة، ويتيح استكمال الصفحات بعد انقطاع العملية. أثناء التحويل تستطيع التمرير لأعلى من دون أن تعيدك الصور المصغّرة إلى أسفل الشاشة.
-- **واجهة الجوال** — أضفنا أيقونات إلى عشرة أزرار، منها اختيار المجلد والإيقاف المؤقت والاستئناف والإلغاء وفتح الملف ومشاركته.
+- **على النظامين** يُحفظ الملف باسم المستند في Scribd، ثم اسم البرنامج، مثل `عنوان الكتاب - ScribdCatcher.pdf`. إذا تعذّرت قراءة العنوان، يستخدم البرنامج اسم الرابط أو رقم المستند.
+- **الضغط والحفظ** بعد الالتقاط يمكنك اختيار «متوازن» (الافتراضي) لتقليل الحجم، أو «بلا فقد» للاحتفاظ بتفاصيل اللقطة. تعرض الواجهة تقدم التجميع ثم مرحلة الحفظ والتحقق. يعتمد الحجم على أبعاد الصور التي التقطها كل جهاز.
+- **ويندوز** يحاول تمرير الصفحة لالتقاط الجزء الذي حجبه شريط عائم. إذا بقي محجوبًا، تظهر رسالة تحدد الصفحة. للمتابعة من الصفحات المكتملة في التصدير الكامل، استخدم الرابط والمجلد وطريقة التصدير والدقّة نفسها.
+- **أندرويد** يعالج نافذة تفضيلات ملفات الارتباط قبل حفظ اللقطة، ويعرض مجلد الحفظ بعد اختياره. يُظهر إشعار التقدّم أثناء استمرار المهمة في الخلفية عند تفعيل إشعارات التطبيق.
+- **آخر صفحة على أندرويد** في التصدير إلى ملف واحد، إذا تعذّر التقاط الصفحة الأخيرة بعد إعادة المحاولة، يستطيع التطبيق حفظ الصفحات المكتملة في ملف موسوم «جزئي» مع نطاق الصفحات.
 
 ### تثبيت نسخة ويندوز
 
@@ -44,7 +46,7 @@
 تعلن الحزمة حدًا أدنى **Android 5.0 (API 21)**. يحتاج التطبيق إلى WebView مفعّل واتصال بالإنترنت ومساحة للحفظ. يختلف توفر تحديثات WebView بحسب الجهاز، ولم يُختبر التطبيق على كل إصدار معلن. [Android System WebView على Google Play][webview]
 
 1. افتح [ملف APK][android] من الجوال. عند ظهور طلب إذن التثبيت، افتح **الإعدادات** من الرسالة وفعّل **السماح من هذا المصدر** للمتصفح أو مدير الملفات الذي فتح APK، ثم ارجع واضغط **تثبيت**. [دليل Google لتثبيت التطبيقات][android-help]
-2. إذا عندك **1.0.53**، ثبّت الملف فوقها كتحديث. إذا عندك **1.0.52**، تُثبّت النسخة الجديدة بجانبها بسبب اختلاف توقيع التطبيق. افتح **ScribdCatcher 1.0.54** واختر مجلد الحفظ في أول استخدام.
+2. **تثبيت أندرويد** يحدّث APK سلسلة 1.0.55–1.0.57 الموقّعة بالشهادة نفسها. مع الإصدار العام 1.0.54 يُثبّت كتطبيق مستقل. اختر مجلد الحفظ داخل التطبيق الجديد عند أول تشغيل.
 3. الصق رابط المستند، اختر طريقة التصدير واضغط **بدء الالتقاط**. يقرأ التطبيق عدد الصفحات تلقائيًا. إذا غاب العدد، يتابع الصفحات المرقمة التي تظهر في العارض وقد يحفظ ملفًا جزئيًا إذا تأخرت الصفحة التالية. يمكنك أيضًا لصق رابط HTTPS مباشر لملف PDF وحفظ الأصل.
 4. للحصول على ملف واحد اترك خيار التقسيم مغلقًا. إذا انقطع هذا التصدير، افتح التطبيق واضغط **استئناف**. وللحفظ على أجزاء، فعّل خيار **حفظ كل 12 صفحة في ملف PDF مستقل**. بعد الانتهاء يمكنك فتح الناتج أو مشاركته.
 
@@ -54,14 +56,16 @@ ScribdCatcher exports pages displayed in the Scribd reader to an ordered PDF. On
 
 | Platform | Version | Download |
 |---|---|---|
-| Windows x64 | 1.0.29 | [Download Windows ZIP][windows] |
-| Android | 1.0.54 | [Download Android APK][android] |
+| Windows x64 | 1.0.33 | [Download Windows ZIP][windows] |
+| Android | 1.0.58 | [Download Android APK][android] |
 
 ### What's new?
 
-- **Windows** — Pause, resume and cancel now have separate controls. Completed pages are saved. After reopening the app, **Resume** restores the unfinished job's links and settings. Preview, pause, resume and cancel have icons that match the existing toolbar.
-- **Android** — Single-PDF exports of Scribd documents save each completed page to disk before merging. This reduces memory use on long documents and allows an interrupted export to resume. New thumbnails keep your scroll position while you review earlier progress.
-- **Mobile interface** — Ten buttons gained icons, including folder selection, pause, resume, cancel, open and share.
+- **Both platforms** now name the output `Document title - ScribdCatcher.pdf`. If the title is unavailable, the app uses the URL name or document ID.
+- **Compression and saving** run after capture. Choose Balanced (default) for smaller files or Lossless to retain capture detail. The interface shows assembly progress followed by saving and verification. Output size depends on the dimensions captured on each device.
+- **Windows** repositions the page when a floating control covers part of it. A persistent obstruction reports the page number. To resume a full export, use the same link, destination, export method and capture scale.
+- **Android** handles cookie preferences before saving a capture, displays the selected destination and reports progress in a notification while the task continues in the background and notifications are enabled.
+- **Last-page recovery on Android** can save the completed pages of a single-file export if the last page remains unavailable after retries. The filename identifies the partial result and its page range.
 
 ### Install on Windows
 
@@ -92,12 +96,12 @@ Use x64 Windows with internet access and enough disk space for temporary pages a
 The APK declares **Android 5.0 (API 21)** as its minimum. Enable WebView, connect to the internet and allow space for the export. Available WebView updates depend on the device. Device testing has not covered every declared Android version. [Android System WebView on Google Play][webview]
 
 1. Open the [APK download][android] on your phone. If prompted, open **Settings**, enable **Allow from this source** for the browser or file manager that opened the APK, then go back and tap **Install**. [Google's installation guide][android-help]
-2. Version **1.0.54** installs over **1.0.53**. If you have **1.0.52**, the new app installs alongside it because the signing identity changed. Open **ScribdCatcher 1.0.54** and select a destination folder on first use.
+2. **Android upgrades** install over the matching signed 1.0.55–1.0.57 builds. The app installs alongside the previous public 1.0.54 build. Select a destination folder on first use.
 3. Paste a document link, select the export method and start capture. The app detects the page count. When the viewer omits the total, it follows the numbered pages as they appear and may save a partial file if the next page times out. You can also paste a direct HTTPS PDF link to save the original.
 4. Leave split output off for a single PDF. If that export is interrupted, reopen the app and tap **Resume**. To save separate files, enable **Long documents** to write up to 12 pages per part. Open or share the result after saving.
 
-[windows]: https://github.com/atharui/ScribdCatcher/raw/refs/heads/main/downloads/ScribdCatcher-Windows-1.0.29.zip
-[android]: https://github.com/atharui/ScribdCatcher/raw/refs/heads/main/downloads/ScribdCatcher-Android-1.0.54.apk
+[windows]: https://github.com/atharui/ScribdCatcher/raw/refs/heads/main/downloads/ScribdCatcher-Windows-1.0.33.zip
+[android]: https://github.com/atharui/ScribdCatcher/raw/refs/heads/main/downloads/ScribdCatcher-Android-1.0.58.apk
 [powershell]: https://learn.microsoft.com/en-us/powershell/scripting/what-is-windows-powershell
 [chrome]: https://www.google.com/chrome/
 [node]: https://nodejs.org/en/download
