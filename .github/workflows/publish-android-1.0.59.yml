@@ -1,0 +1,28 @@
+name: Publish ScribdCatcher for Android 1.0.59
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-android-1.0.59.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'atharui/ScribdCatcher'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the tested APK and publish its release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: android-1.0.59
+          APK: downloads/ScribdCatcher-Android-1.0.59.apk
+          SHA256: b67d950b74cc157941298c7c1ac3d432a5df088756a5082637e375ce4920aced
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' "$SHA256" "$APK" | sha256sum -c -
+          gh release create "$TAG" "$APK" --draft --target "$GITHUB_SHA" \
+            --title 'ScribdCatcher — Android 1.0.59' \
+            --notes-file "releases/$TAG.md"
+          gh release edit "$TAG" --draft=false --latest

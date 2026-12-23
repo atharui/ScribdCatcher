@@ -7,9 +7,17 @@
 | النظام | الإصدار | التنزيل |
 |---|---|---|
 | ويندوز x64 | 1.0.33 | [تنزيل برنامج ويندوز ZIP][windows] |
-| أندرويد | 1.0.58 | [تنزيل تطبيق أندرويد APK][android] |
+| أندرويد | 1.0.59 | [تنزيل تطبيق أندرويد APK][android] |
 
-### ما الجديد؟
+### ما الجديد في أندرويد 1.0.59؟
+
+- أصلحنا زر **View on Scribd** داخل المعاينة. بعد لصق رابط المستند، تقدر تفتحه مباشرة قبل اختيار مجلد الحفظ أو بدء الالتقاط.
+- أضفنا زر **عرض على Scribd** تحت المعاينة. يظهر فور إدخال رابط مستند صالح، حتى أثناء تحميل المعاينة.
+- إذا غيّرت الرابط، يفتح الزر المستند الجديد. وإذا تعذّر فتحه، تظهر رسالة تطلب التأكد من تفعيل المتصفح.
+
+[جميع الإصدارات السابقة](https://github.com/atharui/ScribdCatcher/releases)
+
+### مزايا التصدير
 
 - **على النظامين** يُحفظ الملف باسم المستند في Scribd، ثم اسم البرنامج، مثل `عنوان الكتاب - ScribdCatcher.pdf`. إذا تعذّرت قراءة العنوان، يستخدم البرنامج اسم الرابط أو رقم المستند.
 - **الضغط والحفظ** بعد الالتقاط يمكنك اختيار «متوازن» (الافتراضي) لتقليل الحجم، أو «بلا فقد» للاحتفاظ بتفاصيل اللقطة. تعرض الواجهة تقدم التجميع ثم مرحلة الحفظ والتحقق. يعتمد الحجم على أبعاد الصور التي التقطها كل جهاز.
@@ -46,7 +54,7 @@
 تعلن الحزمة حدًا أدنى **Android 5.0 (API 21)**. يحتاج التطبيق إلى WebView مفعّل واتصال بالإنترنت ومساحة للحفظ. يختلف توفر تحديثات WebView بحسب الجهاز، ولم يُختبر التطبيق على كل إصدار معلن. [Android System WebView على Google Play][webview]
 
 1. افتح [ملف APK][android] من الجوال. عند ظهور طلب إذن التثبيت، افتح **الإعدادات** من الرسالة وفعّل **السماح من هذا المصدر** للمتصفح أو مدير الملفات الذي فتح APK، ثم ارجع واضغط **تثبيت**. [دليل Google لتثبيت التطبيقات][android-help]
-2. **تثبيت أندرويد** يحدّث APK سلسلة 1.0.55–1.0.57 الموقّعة بالشهادة نفسها. مع الإصدار العام 1.0.54 يُثبّت كتطبيق مستقل. اختر مجلد الحفظ داخل التطبيق الجديد عند أول تشغيل.
+2. ثبّت ملف APK فوق إصدارك الحالي من سلسلة **1.0.55 إلى 1.0.58**. إذا كنت تستخدم **1.0.54**، يُثبّت الإصدار الجديد كتطبيق مستقل بسبب اختلاف التوقيع. اختر مجلد الحفظ عند أول تشغيل.
 3. الصق رابط المستند، اختر طريقة التصدير واضغط **بدء الالتقاط**. يقرأ التطبيق عدد الصفحات تلقائيًا. إذا غاب العدد، يتابع الصفحات المرقمة التي تظهر في العارض وقد يحفظ ملفًا جزئيًا إذا تأخرت الصفحة التالية. يمكنك أيضًا لصق رابط HTTPS مباشر لملف PDF وحفظ الأصل.
 4. للحصول على ملف واحد اترك خيار التقسيم مغلقًا. إذا انقطع هذا التصدير، افتح التطبيق واضغط **استئناف**. وللحفظ على أجزاء، فعّل خيار **حفظ كل 12 صفحة في ملف PDF مستقل**. بعد الانتهاء يمكنك فتح الناتج أو مشاركته.
 
@@ -57,9 +65,17 @@ ScribdCatcher exports pages displayed in the Scribd reader to an ordered PDF. On
 | Platform | Version | Download |
 |---|---|---|
 | Windows x64 | 1.0.33 | [Download Windows ZIP][windows] |
-| Android | 1.0.58 | [Download Android APK][android] |
+| Android | 1.0.59 | [Download Android APK][android] |
 
-### What's new?
+### What's new in Android 1.0.59?
+
+- Fixed **View on Scribd** inside the preview. You can open the pasted document before choosing a save folder or starting capture.
+- Added a **View on Scribd** button below the preview. It appears as soon as you enter a valid document link, even while the preview loads.
+- Replacing the link now opens the newly selected document. If Android cannot open it, a message prompts you to check that a browser is enabled.
+
+[Release history](https://github.com/atharui/ScribdCatcher/releases)
+
+### Export features
 
 - **Both platforms** now name the output `Document title - ScribdCatcher.pdf`. If the title is unavailable, the app uses the URL name or document ID.
 - **Compression and saving** run after capture. Choose Balanced (default) for smaller files or Lossless to retain capture detail. The interface shows assembly progress followed by saving and verification. Output size depends on the dimensions captured on each device.
@@ -96,12 +112,12 @@ Use x64 Windows with internet access and enough disk space for temporary pages a
 The APK declares **Android 5.0 (API 21)** as its minimum. Enable WebView, connect to the internet and allow space for the export. Available WebView updates depend on the device. Device testing has not covered every declared Android version. [Android System WebView on Google Play][webview]
 
 1. Open the [APK download][android] on your phone. If prompted, open **Settings**, enable **Allow from this source** for the browser or file manager that opened the APK, then go back and tap **Install**. [Google's installation guide][android-help]
-2. **Android upgrades** install over the matching signed 1.0.55–1.0.57 builds. The app installs alongside the previous public 1.0.54 build. Select a destination folder on first use.
+2. Install the APK over **1.0.55 through 1.0.58**. If you use **1.0.54**, the new version installs alongside it because the signing identity changed. Select a destination folder on first use.
 3. Paste a document link, select the export method and start capture. The app detects the page count. When the viewer omits the total, it follows the numbered pages as they appear and may save a partial file if the next page times out. You can also paste a direct HTTPS PDF link to save the original.
 4. Leave split output off for a single PDF. If that export is interrupted, reopen the app and tap **Resume**. To save separate files, enable **Long documents** to write up to 12 pages per part. Open or share the result after saving.
 
 [windows]: https://github.com/atharui/ScribdCatcher/raw/refs/heads/main/downloads/ScribdCatcher-Windows-1.0.33.zip
-[android]: https://github.com/atharui/ScribdCatcher/raw/refs/heads/main/downloads/ScribdCatcher-Android-1.0.58.apk
+[android]: https://github.com/atharui/ScribdCatcher/releases/download/android-1.0.59/ScribdCatcher-Android-1.0.59.apk
 [powershell]: https://learn.microsoft.com/en-us/powershell/scripting/what-is-windows-powershell
 [chrome]: https://www.google.com/chrome/
 [node]: https://nodejs.org/en/download
